@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>와르르 서바이벌 10</title>
+<meta name="claude:search" content="젤리 선수들이 10개 스테이지에서 끝까지 버티는 3D 서바이벌 퀴즈 파티게임. 점프맵, 움직이는 섬, 무너지는 벌집, 용암 탑이 있고, 초등 4학년 문제를 맞히면 하트와 아이템을 얻고 부활한다. 혼자 연습하거나 교실 서버에서 여럿이 함께 한다.">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2b1d5c;--pink:#ff5d8f;--yel:#ffd23f;--sky:#4aa8ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#5a45c9;color:var(--ink);font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;cursor:pointer;background:#fff;border-radius:16px;min-height:44px;padding:0 18px;font-size:18px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:4px solid var(--sky);outline-offset:2px}
+button:disabled{opacity:.45}
+.big{min-height:64px;font-size:26px;border-radius:22px;padding:0 32px;background:var(--yel);box-shadow:0 6px 0 #c99a10}.big:active{transform:translateY(4px);box-shadow:0 2px 0 #c99a10}
+.big.p{background:var(--pink);color:#fff;box-shadow:0 6px 0 #b52f5d}.big.w{background:#fff;box-shadow:0 6px 0 #b9b0dc}
+.scr{position:fixed;inset:0;overflow:auto;display:flex;touch-action:pan-y;padding:16px}
+.col{margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:980px}
+.logo{font-size:clamp(44px,9vw,104px);line-height:.95;margin:0;color:#fff;font-weight:400;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;text-align:center}
+.card{background:#fff;border-radius:26px;padding:20px 24px;width:100%}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.lab{font-size:18px;margin:12px 0 6px;color:#5d5188}
+.chip{background:#ece8fb}.chip.on{background:var(--ink);color:#fff}
+input,textarea,select{border:3px solid #d8d0f3;border-radius:14px;padding:8px 14px;font-size:20px;background:#fff;user-select:text;-webkit-user-select:text}
+.note{font-size:16px;line-height:1.5;color:#5d5188;margin:0}
+.sw{width:44px;padding:0;border:4px solid #fff;box-shadow:0 0 0 2px #d8d0f3}.sw.on{box-shadow:0 0 0 4px var(--ink)}
+/* 게임 화면 */
+#hud{position:fixed;inset:0;pointer-events:none}#hud button{pointer-events:auto}
+.tl,.tr{position:absolute;top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tl{left:10px}.tr{right:10px;justify-content:flex-end}
+.pill{background:rgba(43,29,92,.86);color:#fff;border-radius:16px;padding:7px 14px;font-size:19px;white-space:nowrap}
+#hp{color:#ff8fb0;letter-spacing:2px;font-size:24px;padding:3px 14px}#hp i{font-style:normal;color:#6a5aa8}
+#clock{position:absolute;top:8px;left:50%;transform:translateX(-50%);min-width:84px;text-align:center;background:#fff;border-radius:20px;font-size:34px;padding:3px 16px}#clock.hot{background:var(--pink);color:#fff}
+#toast{position:absolute;top:21%;left:0;right:0;text-align:center;color:#fff;font-size:clamp(28px,5vw,58px);-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;line-height:1.15;opacity:0;transition:opacity .2s}#toast.on{opacity:1}
+#feed{position:absolute;left:10px;top:64px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}#feed div{background:rgba(255,255,255,.9);border-radius:12px;padding:4px 11px;font-size:16px}
+.pad button{position:absolute;border-radius:50%;padding:0;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;border:5px solid var(--ink);touch-action:none}
+#bj{right:22px;bottom:26px;width:118px;height:118px;font-size:30px;background:var(--sky)}#bs{right:152px;bottom:20px;width:86px;height:86px;font-size:23px;background:#ff9b45}
+#it{position:absolute;right:24px;bottom:158px;display:flex;flex-direction:row-reverse;gap:10px}#it button{position:static;width:88px;height:88px;font-size:21px}#it button.e{background:rgba(43,29,92,.3);opacity:.6}
+#stick{position:absolute;left:34px;bottom:34px;width:136px;height:136px;border-radius:50%;background:rgba(255,255,255,.28);border:4px solid rgba(255,255,255,.6)}#stick b{position:absolute;left:36px;top:36px;width:58px;height:58px;border-radius:50%;background:#fff}
+#board{position:absolute;right:10px;top:62px;background:rgba(43,29,92,.84);color:#fff;border-radius:18px;padding:10px 14px;width:236px;font-size:17px;max-height:calc(100% - 130px);overflow:hidden}
+#board div{display:flex;gap:8px;line-height:1.6}#board span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#board .d{opacity:.5}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;align-self:center}
+#ctl{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;display:flex;gap:8px;white-space:nowrap}#ctl button{font-size:15px;padding:0 12px}
+/* 퀴즈 */
+#quiz{position:fixed;inset:0;display:flex;padding:58px 12px 10px;background:rgba(43,29,92,.45);overflow:auto;touch-action:pan-y}
+#qc{margin:auto;background:#fff;border-radius:28px;padding:16px 22px 20px;width:min(860px,100%);text-align:center}
+#qh{display:flex;justify-content:center;gap:8px;font-size:17px}#qh b{font-weight:400;background:#ece8fb;border-radius:12px;padding:3px 12px}#qh .rv{background:var(--pink);color:#fff}
+#qq{font-size:clamp(23px,3.7vw,38px);line-height:1.3;margin:10px 0 12px;word-break:keep-all}
+#qb{height:12px;border-radius:6px;background:#e6e0f8;overflow:hidden;margin-bottom:14px}#qb i{display:block;height:100%;background:#45c78b}
+#qo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#qo button{min-height:68px;font-size:clamp(19px,2.6vw,27px);line-height:1.2;padding:8px 12px;color:#fff;-webkit-text-stroke:5px rgba(43,29,92,.75);paint-order:stroke fill;word-break:keep-all;border:5px solid transparent}
+#qo button:nth-child(1){background:#ff6b81}#qo button:nth-child(2){background:#3f9bf2}#qo button:nth-child(3){background:#f0a51c}#qo button:nth-child(4){background:#3dbb7c}
+#qo.done button{opacity:.28}#qo.done button.a{opacity:1;border-color:var(--ink)}#qo.done button.x{opacity:.7;border-style:dashed;border-color:var(--ink)}
+#qv{margin-top:12px;border-radius:18px;padding:12px 16px;font-size:clamp(18px,2.3vw,23px);line-height:1.4;word-break:keep-all}#qv.ok{background:#d8f7e6}#qv.no{background:#ffe3ea}#qv strong{font-weight:400;font-size:1.25em;display:block}
+.g{display:inline-block;background:var(--ink);color:#fff;border-radius:12px;padding:2px 12px;margin:6px 4px 0;font-size:18px}
+/* 결과 */
+.over{position:fixed;inset:0;display:flex;padding:14px;background:rgba(43,29,92,.6);overflow:auto;touch-action:pan-y}
+.over .col{max-width:860px}.over h1{margin:0;color:#fff;font-weight:400;font-size:clamp(34px,6vw,66px);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;text-align:center;line-height:1.1;word-break:keep-all}
+.over .sub{color:#fff;font-size:22px;margin:0;text-align:center;line-height:1.45;word-break:keep-all}
+.rk{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 26px;font-size:19px}.rk div{display:flex;gap:9px;align-items:center;padding:3px 8px;border-radius:10px}.rk .me{background:var(--yel)}.rk span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wr{border-top:2px solid #ece8fb;padding:9px 0;font-size:18px;line-height:1.45}.wr em{font-style:normal;color:#0f7a4b}
+#names{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}#names div{display:flex;align-items:center;gap:8px;background:#f1edfd;border-radius:14px;padding:6px 10px;font-size:19px;min-height:44px}#names span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#names button{min-height:32px;padding:0 8px;font-size:14px}
+#code{font-size:clamp(70px,14vw,150px);line-height:1;letter-spacing:.06em}
+table{width:100%;border-collapse:collapse;font-size:17px}td,th{padding:5px 6px;text-align:left;border-bottom:2px solid #ece8fb;font-weight:400}
+#bar{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:22px;padding:18px 28px;font-size:24px;text-align:center;z-index:9}
+@media(max-height:460px){#bj{width:92px;height:92px;font-size:25px;bottom:14px;right:16px}#bs{width:70px;height:70px;right:118px;bottom:12px;font-size:20px}#it{bottom:116px;right:16px}#it button{width:68px;height:68px;font-size:17px}#stick{left:22px;bottom:16px;width:116px;height:116px}#stick b{left:25px;top:25px}#quiz{padding-top:8px}#qc{padding:10px 16px}#qo button{min-height:50px}#qq{margin:6px 0 8px}.pill{font-size:16px;padding:5px 10px}#clock{font-size:26px}#board{display:none}}
+@media(max-width:560px){#board{display:none}.pill{font-size:15px;padding:5px 9px}#clock{top:52px}#feed{top:104px}}
+</style></head><body>
+<canvas id="gl"></canvas>
+
+<div class="scr" id="home"><div class="col">
+  <h1 class="logo">와르르<br>서바이벌 10</h1>
+  <div class="card" style="max-width:640px">
+    <div class="row" id="joinrow"><input id="jc" inputmode="numeric" maxlength="4" placeholder="방 번호" aria-label="방 번호" style="width:130px;text-align:center;font-size:26px"><input id="jn" maxlength="8" placeholder="별명" aria-label="별명" autocomplete="off" style="width:170px;font-size:26px"><button class="big p" id="jb">들어가기</button></div>
+    <p class="note" id="joinno" hidden style="text-align:center">지금은 <b>혼자 연습</b>만 할 수 있는 미리보기예요. 교실에서 함께 하는 방은 교실 서버 주소로 열면 나타나요.</p>
+    <div class="lab" style="text-align:center">내 젤리 꾸미기</div>
+    <div class="row" id="cols" style="gap:9px"></div>
+    <div class="row" style="margin-top:12px"><button id="hat">모자 바꾸기</button></div>
+  </div>
+  <div class="row"><button class="big" id="solo">혼자 연습</button><button class="big w" id="mk">선생님: 방 만들기</button></div>
+  <p class="note" style="background:#fff;border-radius:14px;padding:6px 16px;text-align:center">이동 방향키나 WASD · 점프 스페이스 · 밀기 F · 아이템 E</p>
+</div></div>
+
+<div class="scr" id="lobby" hidden><div class="col">
+  <div class="card" style="text-align:center"><div class="note" id="lh"></div><div id="code"></div><div class="note" id="lu"></div></div>
+  <div class="row"><button class="big p" id="go" hidden>시작!</button><button class="big w" id="lv">나가기</button></div>
+  <p class="note" id="wait" style="background:#fff;border-radius:14px;padding:6px 18px;font-size:22px">선생님이 시작하면 바로 출발해요!</p>
+  <div class="card"><div class="lab" style="margin-top:0" id="cnt"></div><div id="names"></div></div>
+  <div class="card" id="opts" hidden>
+    <div class="lab" style="margin-top:0">과목</div><div class="row" id="os" style="justify-content:flex-start"></div>
+    <div class="row" style="justify-content:flex-start;margin-top:12px;gap:18px">
+      <label>스테이지 <select id="on"><option value="10">10개 (35문제)</option><option value="5">5개 (18문제)</option><option value="3">3개 (10문제)</option></select></label>
+      <label>문제 시간 <select id="ot"><option value="10">10초</option><option value="15" selected>15초</option><option value="20">20초</option><option value="30">30초</option></select></label>
+      <label>처음 하트 <select id="oh"><option value="0">0개</option><option value="1" selected>1개</option><option value="2">2개</option></select></label>
+      <label>로봇 선수 <select id="ob"><option>0</option><option>3</option><option>5</option><option>9</option><option>11</option><option>15</option><option>19</option></select></label>
+    </div>
+    <details style="margin-top:14px"><summary class="lab" style="cursor:pointer">우리 반 문제 넣기</summary>
+      <p class="note">한 줄에 하나씩: 문제 | 정답 | 틀린 답 | 틀린 답 | 틀린 답 | 설명. 넣은 문제는 다른 문제보다 먼저 쓰여요. 과목을 모두 끄면 이 문제만 나와요.</p>
+      <textarea id="oc" rows="5" style="width:100%;font-size:17px;margin-top:8px" placeholder="우리 학교 교목은? | 소나무 | 은행나무 | 벚나무 | 느티나무 | 운동장 옆에 있는 큰 나무예요."></textarea><p class="note" id="ocn"></p></details>
+  </div>
+</div></div>
+
+<div id="hud" hidden>
+  <div class="tl"><div class="pill" id="sname"></div><div class="pill" id="hp"></div></div>
+  <div class="tr"><div class="pill" id="left"></div><div class="pill" id="my"></div><button id="snd">소리 켬</button></div>
+  <div id="clock"></div><div id="feed"></div><div id="board" hidden></div><div id="toast"></div>
+  <div class="pad" id="pad"><div id="stick"><b></b></div><button id="bs">밀기</button><button id="bj">점프</button><div id="it"></div></div>
+  <div id="ctl"><button id="pz">일시정지</button><button id="sk">이 스테이지 끝내기</button><button id="qt">나가기</button></div>
+</div>
+<div id="quiz" hidden><div id="qc"><div id="qh"></div><div id="qq"></div><div id="qb"><i></i></div><div id="qo"></div><div id="qv" hidden></div></div></div>
+<div class="over" id="res" hidden><div class="col" id="rc"></div></div>
+<div id="bar" hidden></div>
+<script src="three.min.js"></script><script src="questions.js"></script><script src="core.js"></script><script src="view.js"></script><script src="client.js"></script>
+</body></html>
